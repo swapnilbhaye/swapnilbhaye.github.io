@@ -1,0 +1,428 @@
+body {
+      background-color: #1a1a2e; /* Deep space color */
+      font-family: 'Inter', sans-serif;
+      }
+      /* NEW: Make the preloader element a fixed, full-screen overlay */
+      .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #1a1a2e; /* Re-apply background color here */
+      z-index: 9999; /* Ensure it is on top of all other content */
+      /* Re-apply centering for the preloader content */
+      display: flex; 
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.5s ease-out;
+      }
+      /* Processor Chip Styling */
+      .microprocessor {
+      position: relative;
+      width: 150px; 
+      height: 150px;
+      background-color: #2b3a4e; /* Dark metal body */
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 191, 255, 0.3); /* Cyan/Blue Glow */
+      display: flex;
+      justify-content: center; 
+      align-items: center;
+      /* Added margin to ensure pins are visible */
+      margin: 50px; 
+      z-index: 10;
+      }
+      /* Inner CPU Core for depth */
+      .cpu-core {
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      background-color: #1a1a2e; /* Darker center */
+      border-radius: 4px;
+      border: 1px solid #00ffff50;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+      z-index: 15;
+      }
+      .microprocessor::before {
+      content: 'CPU';
+      color: #00ffff;
+      font-size: 20px;
+      font-weight: bold;
+      text-shadow: 0 0 5px #00ffff;
+      opacity: 0.8;
+      z-index: 20;
+      }
+      /* --- Pin Signal Animation --- */
+      @keyframes pin-signal {
+      0%, 100% { 
+      background-color: #94a3b8; 
+      box-shadow: 0 0 3px rgba(255, 255, 255, 0.2); 
+      }
+      50% { 
+      /* Glowing state when signal is active */
+      background-color: #00ffff; 
+      box-shadow: 0 0 10px #00ffff, 0 0 15px #00ffaa; 
+      } 
+      }
+      /* --- Pin Container and Individual Pin Styles --- */
+      /* Horizontal Pins (Left/Right) */
+      .pin-side {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      /* Use space-between for denser packing */
+      justify-content: space-between; 
+      padding: 5px 0; 
+      pointer-events: none;
+      }
+      .left-side {
+      left: 0;
+      transform: translate(-100%, -50%);
+      }
+      .right-side {
+      right: 0;
+      transform: translate(100%, -50%);
+      }
+      /* Vertical Pins (Top/Bottom) */
+      .top-side, .bottom-side {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      display: flex;
+      flex-direction: row; 
+      justify-content: space-between;
+      padding: 0 5px; /* Less padding for more pins */
+      pointer-events: none;
+      }
+      .top-side {
+      top: 0;
+      transform: translate(-50%, -100%); 
+      }
+      .bottom-side {
+      bottom: 0;
+      transform: translate(-50%, 100%); 
+      }
+      .pin {
+      border-radius: 1px;
+      animation: pin-signal 3s infinite ease-in-out;
+      transform-origin: center;
+      }
+      .pin.horizontal {
+      width: 15px; /* Pin length */
+      height: 2px;
+      }
+      .pin.vertical {
+      width: 2px; /* Pin width */
+      height: 15px; /* Pin length */
+      }
+      /* Applying randomized animation delays for a 'busy' effect */
+      .pin:nth-child(3n) { animation-delay: 0.5s; }
+      .pin:nth-child(3n + 1) { animation-delay: 1.2s; }
+      .pin:nth-child(3n + 2) { animation-delay: 2.1s; }
+      /* Loading Bar Styling */
+      .loading-bar-container {
+      width: 300px;
+      height: 12px;
+      background-color: #2b3a4e;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+      margin-top: 30px;
+      }
+      .loading-bar {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #ff00ff, #00ffff); /* Pink to Cyan Gradient */
+      transition: width 0.3s ease-out;
+      border-radius: 6px;
+      }
+      body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-color: var(--light);
+      color: var(--dark);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      .vanta-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -1;
+      }
+      .floating {
+      animation: floating 6s ease-in-out infinite;
+      }
+      @keyframes floating {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+      }
+      .floating-2 {
+      animation: floating-2 8s ease-in-out infinite;
+      }
+      @keyframes floating-2 {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(-5deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+      }
+      .carousel-container {
+      display: flex;
+      }
+      .carousel-container img {
+      width: 100%;
+      object-fit: contain;
+      }
+      .project-card {
+      transform-style: preserve-3d;
+      transform: perspective(1000px);
+      transition: all 0.5s ease;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      }
+      .project-card:hover {
+      transform: perspective(1000px) rotateY(10deg) translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      }
+      .trophy {
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateX(15deg);
+      transition: all 0.3s ease;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      }
+      .trophy:hover {
+      transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+      }
+      .nav-link {
+      position: relative;
+      }
+      .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+      }
+      .nav-link:hover::after {
+      width: 100%;
+      }
+      .social-icon {
+      transition: all 0.3s ease;
+      transform: perspective(1000px) rotateY(0deg) translateZ(0px);
+      }
+      .social-icon:hover {
+      transform: perspective(1000px) rotateY(20deg) translateZ(10px);
+      }
+      .experience-card:hover {
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.8), 0 0 30px rgba(99, 102, 241, 0.4), 0 30px 60px rgba(0,0,0,0.2);
+      border: 1px solid rgba(99, 102, 241, 0.5); 
+      }
+
+/* ===== 3D tilt effects ===== */
+.tilt-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tilt-3d:hover {
+  box-shadow: 0 30px 60px rgba(79, 70, 229, 0.25), 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.tilt-3d .tilt-pop {
+  transform: translateZ(30px);
+  transition: transform 0.25s ease;
+}
+
+.hero-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d,
+  .hero-3d {
+    transition: none;
+  }
+}
+
+/* ===== Theme toggle button ===== */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0.35rem;
+  border-radius: 9999px;
+  color: #374151;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  color: #4f46e5;
+  background-color: rgba(99, 102, 241, 0.12);
+}
+
+.theme-toggle .icon-moon {
+  display: inline-flex;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle svg {
+  display: block;
+}
+
+html.dark .theme-toggle {
+  color: #e2e8f0;
+}
+
+html.dark .theme-toggle:hover {
+  color: #a5b4fc;
+  background-color: rgba(165, 180, 252, 0.15);
+}
+
+html.dark .theme-toggle .icon-moon {
+  display: none;
+}
+
+html.dark .theme-toggle .icon-sun {
+  display: inline-flex;
+}
+
+/* ===== Dark mode ===== */
+html {
+  overflow-x: hidden;
+}
+
+@media (max-width: 360px) {
+  nav video#flag {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b1120 !important;
+  color: #e5e7eb;
+}
+
+body,
+nav,
+section {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark nav {
+  background-color: rgba(15, 23, 42, 0.9) !important;
+  box-shadow: 0 1px 0 rgba(148, 163, 184, 0.15);
+}
+
+html.dark #mobile-menu {
+  background-color: #0b1120 !important;
+}
+
+html.dark .bg-white {
+  background-color: #0f172a;
+}
+
+html.dark .bg-gray-50 {
+  background-color: #0b1120;
+}
+
+html.dark .bg-gray-900 {
+  background-color: #020617;
+}
+
+html.dark .bg-indigo-100 {
+  background-color: rgba(99, 102, 241, 0.2);
+}
+
+html.dark .text-gray-800 {
+  color: #f1f5f9;
+}
+
+html.dark .text-gray-700 {
+  color: #cbd5e1;
+}
+
+html.dark .text-gray-600 {
+  color: #94a3b8;
+}
+
+html.dark .text-gray-400 {
+  color: #94a3b8;
+}
+
+html.dark .text-gray-300 {
+  color: #cbd5e1;
+}
+
+html.dark .text-indigo-600 {
+  color: #818cf8;
+}
+
+html.dark .hover\:text-indigo-600:hover {
+  color: #a5b4fc;
+}
+
+html.dark .hover\:bg-indigo-50:hover {
+  background-color: rgba(99, 102, 241, 0.2);
+}
+
+html.dark .border-gray-800 {
+  border-color: #1e293b;
+}
+
+html.dark input,
+html.dark textarea {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+html.dark .typing-text {
+  color: #f87171 !important;
+}
+
+.nav-link::after {
+  background-color: #4f46e5;
+}
+
+html.dark .nav-link::after {
+  background-color: #818cf8;
+}
+
+html.dark .project-card:hover {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+html.dark #hall-of-fame a {
+  color: #93c5fd !important;
+}
+
+.btn-label {
+  white-space: nowrap;
+}
